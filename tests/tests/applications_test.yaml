@@ -69,6 +69,19 @@ tests:
           path: spec.source.targetRevision
           value: payments/dev
         documentIndex: 2
+      - equal:
+          path: spec.source.path
+          value: extras
+        documentIndex: 2
+
+  - it: prefixes Values.path onto extras app source.path when path is set
+    set:
+      path: observability
+    asserts:
+      - equal:
+          path: spec.source.path
+          value: observability/extras
+        documentIndex: 2
   - it: disables selected applications and preserves resources
     values:
       - ../values/disabled.yaml
