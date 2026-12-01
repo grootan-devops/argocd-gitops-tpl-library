@@ -7,6 +7,23 @@ To upgrade, apply every section after your pinned version up to the target, olde
 Newer sections are split into **Required** (the upgrade breaks or misbehaves without it),
 **Recommended** (aligns an existing environment with the current standards) and **Verify**.
 
+## 1.9.2
+
+### Required
+
+No migration required for consumers at the repository root (`path: ""`): `source.path`
+for the extras app-of-apps remains `extras`.
+
+For domain-level charts that set `path` (e.g. `path: observability`, `path: operator`):
+`source.path` for the extras app-of-apps now resolves to `<path>/extras` instead of
+`extras`. Remove any local `_extras_override.tpl` workaround if present.
+
+### Verify
+
+```sh
+helm template . --set extras.enabled=true --set path=observability | grep -A 3 "extras"
+```
+
 ## 1.9.1
 
 ### Required
