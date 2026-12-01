@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.2] - 2026-12-01
+
+### Fixed
+
+- Prefix `.Values.path` onto the extras app-of-apps `source.path` (`<path>/extras`) when `.Values.path` is non-empty, falling back to `extras` when `.Values.path` is empty (repo root). Fixes `extras: app path does not exist` for domain-level charts such as `observability` and `operator`.
+
 ## [1.9.1] - 2026-11-27
 
 ### Fixed
