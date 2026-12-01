@@ -63,7 +63,7 @@ spec:
 source:
   repoURL: {{ $.Values.repoURL }}
   targetRevision: {{ include "tpl.argocd.targetRevision" $ }}
-  path: extras
+  path: {{ if $.Values.path }}{{ printf "%s/extras" (trimSuffix "/" $.Values.path) }}{{ else }}extras{{ end }}
 destination:
   {{- /* Renders only child Applications, so it must always target the Argo CD cluster. */}}
   name: in-cluster
