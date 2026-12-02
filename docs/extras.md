@@ -13,7 +13,7 @@ extras/manifests/
     └── issuer.yaml
 ```
 
-The generated Application points to `extras/manifests/<directory>` and uses
+The generated Application points to `extras/manifests/<directory>`, or `<path>/extras/manifests/<directory>` when `path` is set, and uses
 `<Chart.Name>[-<cluster>]-extras-<directory>[-<environment>]`. Use `.yaml` filenames, because
 the library's discovery glob is `**/*.yaml`.
 

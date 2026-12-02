@@ -3,6 +3,8 @@ enabled: true
 
 # Optional cluster name segment; leave empty or omit to exclude it from names.
 cluster: ""
+# Optional repo folder of this chart (for example database); extras paths become <path>/extras/...
+path: ""
 # Optional environment suffix; leave empty to omit it from names.
 environment: sample
 # Argo CD Project and registered destination cluster name.

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.10.0] - 2026-12-02
+
+### Added
+
+- Optional `path`: the repo folder of a chart that shares a branch with others (`tpl.argocd.repoPath`). Both the extras parent (`<path>/extras`) and each child raw-manifest folder (`<path>/extras/manifests/<folder>`) now prepend `path` when set. Empty keeps the repo root, so existing renders are unchanged.
+
 ## [1.9.2] - 2026-12-01
 
 ### Fixed

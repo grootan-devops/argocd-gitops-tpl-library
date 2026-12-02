@@ -7,6 +7,20 @@ To upgrade, apply every section after your pinned version up to the target, olde
 Newer sections are split into **Required** (the upgrade breaks or misbehaves without it),
 **Recommended** (aligns an existing environment with the current standards) and **Verify**.
 
+## 1.10.0
+
+### Required
+
+No migration required. Without `path`, every Application renders as before.
+
+### Recommended
+
+- To keep several charts in one branch (`database/`, `operator/` next to a root chart), set `path: <folder>` in that folder's `values.yaml` and `extras/values.yaml`.
+
+### Verify
+
+- `helm template` without `path` renders the same Applications as before the upgrade.
+
 ## 1.9.2
 
 ### Required

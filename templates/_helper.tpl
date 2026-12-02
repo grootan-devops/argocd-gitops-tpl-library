@@ -109,3 +109,10 @@
   {{- .Chart.Name -}}
 {{- end -}}
 {{- end -}}
+
+{{/* Repo path of a file in this chart: <path>/<file> when the chart lives in a folder (values path). */}}
+{{- define "tpl.argocd.repoPath" -}}
+{{- $root := index . 0 -}}
+{{- $base := trimAll "/" ($root.Values.path | default "" | toString) -}}
+{{- if $base -}}{{ printf "%s/%s" $base (index . 1) }}{{- else -}}{{ index . 1 }}{{- end -}}
+{{- end -}}
