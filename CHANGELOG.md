@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] - 2026-12-02
+
+### Added
+
+- Generate a non-recursive child `Application` (`<chart>[-<cluster>]-extras-root[-<env>]`) for root-level `manifests/*.yaml` files in `tpl.argocd.application.extras` so they target `Values.server` just like subdirectory `manifests/<dir>/` Applications.
+
 ## [1.10.1] - 2026-12-02
 
 ### Fixed
