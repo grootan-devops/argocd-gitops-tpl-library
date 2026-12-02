@@ -1,8 +1,9 @@
 # Raw-manifest Extras
 
 The extras chart scans `extras/manifests/**/*.yaml` and creates one Argo CD Application per
-named directory. Root-level YAML files directly under `extras/manifests/` are ignored because
-they have no application identity. Put every real manifest under a directory such as:
+named directory. Any root-level YAML files directly under `extras/manifests/*.yaml` create
+one non-recursive child Application (`<Chart.Name>[-<cluster>]-extras-root[-<environment>]`) targeting `server`. Put per-app manifests
+under a directory such as:
 
 ```text
 extras/manifests/

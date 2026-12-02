@@ -151,17 +151,8 @@ destination:
 {{- define "tpl.argocd.application.extras" }}
 ---
 {{- $base := "manifests" }}
-{{- $cluster := $.Values.cluster | default "" }}
-{{- $targetRevision := include "tpl.argocd.targetRevision" $ }}
-{{- $defaultNamespace := include "tpl.argocd.defaultNamespace" $ }}
 {{- $seen := dict }}
-{{- $extrasConfig := $.Values.extras | default dict }}
-{{- $extrasEnabled := true }}
-{{- if hasKey $extrasConfig "enabled" }}
-  {{- $extrasEnabled = $extrasConfig.enabled }}
-{{- end }}
 
-{{/* Root-level manifests have no directory identity and intentionally create no Application. */}}
 {{- range $file, $_ := .Files.Glob (printf "%s/**/*.yaml" $base) }}
   {{- $dir := dir $file }}
   {{- if ne $dir $base }}
@@ -169,18 +160,40 @@ destination:
     {{- if not (hasKey $seen $relDir) }}
       {{- $_ := set $seen $relDir true }}
       {{- $appNameSuffix := include "util.kebabcase" (replace "/" "-" $relDir) }}
+      {{- include "tpl.argocd.application.extras.item" (dict "root" $ "appNameSuffix" $appNameSuffix "relPath" (printf "extras/%s/%s" $base $relDir)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
 
-      {{- $extraValues := dict }}
-      {{- if $.Values.apps }}
-        {{- $extraValues = get $.Values.apps $appNameSuffix | default dict }}
-      {{- end }}
+{{- $rootFiles := .Files.Glob (printf "%s/*.yaml" $base) }}
+{{- if and $rootFiles (not (hasKey $seen "root")) }}
+  {{- include "tpl.argocd.application.extras.item" (dict "root" $ "appNameSuffix" "root" "relPath" (printf "extras/%s" $base)) }}
+{{- end }}
+{{- end }}
 
-      {{- $isEnabled := true }}
-      {{- if hasKey $extraValues "enabled" }}
-        {{- $isEnabled = $extraValues.enabled }}
-      {{- end }}
+{{- define "tpl.argocd.application.extras.item" }}
+{{- $ := .root }}
+{{- $appNameSuffix := .appNameSuffix }}
+{{- $cluster := $.Values.cluster | default "" }}
+{{- $targetRevision := include "tpl.argocd.targetRevision" $ }}
+{{- $defaultNamespace := include "tpl.argocd.defaultNamespace" $ }}
+{{- $extrasConfig := $.Values.extras | default dict }}
+{{- $extrasEnabled := true }}
+{{- if hasKey $extrasConfig "enabled" }}
+  {{- $extrasEnabled = $extrasConfig.enabled }}
+{{- end }}
 
-      {{- if and $isEnabled $extrasEnabled }}
+{{- $extraValues := dict }}
+{{- if $.Values.apps }}
+  {{- $extraValues = get $.Values.apps $appNameSuffix | default dict }}
+{{- end }}
+
+{{- $isEnabled := true }}
+{{- if hasKey $extraValues "enabled" }}
+  {{- $isEnabled = $extraValues.enabled }}
+{{- end }}
+
+{{- if and $isEnabled $extrasEnabled }}
 {{- $extrasSync := $extrasConfig.sync | default dict }}
 {{- $extraSync := $extraValues.sync | default dict }}
 {{- $globalSync := $.Values.sync | default dict }}
@@ -201,7 +214,7 @@ spec:
   source:
     repoURL: {{ $.Values.repoURL }}
     targetRevision: {{ $targetRevision }}
-    path: {{ include "tpl.argocd.repoPath" (list $ (printf "extras/%s/%s" $base $relDir)) }}
+    path: {{ include "tpl.argocd.repoPath" (list $ .relPath) }}
   destination:
     name: {{ $.Values.server }}
     namespace: {{ $.Values.namespace | default $defaultNamespace }}
@@ -233,9 +246,6 @@ spec:
   ignoreDifferences: {{ $ignoreDifferences | toYaml | nindent 4 }}
   {{- end }}
 ---
-      {{- end }}
-    {{- end }}
-{{- end }}
 {{- end }}
 {{- end }}
 

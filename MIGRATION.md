@@ -7,6 +7,20 @@ To upgrade, apply every section after your pinned version up to the target, olde
 Newer sections are split into **Required** (the upgrade breaks or misbehaves without it),
 **Recommended** (aligns an existing environment with the current standards) and **Verify**.
 
+## 1.11.0
+
+### Required
+
+No migration required. Subdirectory `extras/manifests/<directory>/` Applications render as before.
+
+### Recommended
+
+- Root-level `extras/manifests/*.yaml` files now generate a non-recursive child `Application` (`<chart>[-<cluster>]-extras-root[-<env>]`) targeting `server` just like `extras/manifests/<directory>/` Applications.
+
+### Verify
+
+- `helm template` renders subdirectory `Application` resources plus a non-recursive `extras-root` `Application` when `extras/manifests/*.yaml` files exist.
+
 ## 1.10.1
 
 ### Required
