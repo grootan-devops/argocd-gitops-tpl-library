@@ -7,6 +7,20 @@ To upgrade, apply every section after your pinned version up to the target, olde
 Newer sections are split into **Required** (the upgrade breaks or misbehaves without it),
 **Recommended** (aligns an existing environment with the current standards) and **Verify**.
 
+## 1.10.1
+
+### Required
+
+No migration required. Identical to `1.10.0`.
+
+### Recommended
+
+- Pin `1.10.1` in consumer `Chart.yaml` files.
+
+### Verify
+
+- `helm template` renders identically to `1.10.0`.
+
 ## 1.10.0
 
 ### Required
