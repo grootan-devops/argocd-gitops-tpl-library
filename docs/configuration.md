@@ -12,6 +12,7 @@ Set these fields in both root `values.yaml` and `extras/values.yaml`:
 | `project` | No | Argo CD Project for generated child Applications; the library default is `default`. |
 | `server` | Yes for destinations | Argo CD destination cluster name (the `NAME` column in `argocd cluster list`). |
 | `repoURL` | Yes | Git clone URL for the GitOps repository. |
+| `path` | No | Repo folder that holds this chart when several charts share a branch (`database`); the extras parent points at `<path>/extras` and each folder at `<path>/extras/manifests/<folder>`. Empty means the repo root. Names are unchanged. |
 | `branch` | No | Explicit Git revision; when empty, defaults to `<Chart.Name>/<environment>` or `<Chart.Name>`. |
 | `namespace` | No | Workload namespace override; defaults to `<Chart.Name>-<environment>` or `<Chart.Name>`. It is not the `argo-cd` namespace. |
 | `preserveResourcesOnDeletion` | No | `true` omits the resource finalizer; default `false` allows pruning on Application deletion. |

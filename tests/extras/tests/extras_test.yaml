@@ -149,3 +149,14 @@ tests:
       - equal:
           path: metadata.name
           value: contoso-midgard-extras-clamav-dev
+
+  - it: points a manifest-folder app at <path>/extras/manifests for a chart in a folder
+    set:
+      path: database/
+    asserts:
+      - equal:
+          path: spec.source.path
+          value: database/extras/manifests/clamav
+      - equal:
+          path: metadata.name
+          value: contoso-midgard-extras-clamav-dev
