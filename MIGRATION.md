@@ -7,6 +7,16 @@ To upgrade, apply every section after your pinned version up to the target, olde
 Newer sections are split into **Required** (the upgrade breaks or misbehaves without it),
 **Recommended** (aligns an existing environment with the current standards) and **Verify**.
 
+## 1.11.1
+
+### Required
+
+No migration required. Only the unit test charts under `tests/` change; the library chart renders as in `1.11.0`.
+
+### Verify
+
+- `helm dependency update tests` and `helm dependency update tests/extras` resolve the library chart whatever its version.
+
 ## 1.11.0
 
 ### Required

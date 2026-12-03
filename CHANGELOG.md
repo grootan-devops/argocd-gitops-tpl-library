@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.1] - 2026-12-03
+
+### Fixed
+
+- The unit test charts (`tests/`, `tests/extras/`) depend on the library chart by range (`>=0.0.0-0`) instead of its exact version, so a release bump of `Chart.yaml`, such as one in a Renovate merge request, no longer breaks `helm dependency update` in the test jobs.
+
 ## [1.11.0] - 2026-12-02
 
 ### Added
