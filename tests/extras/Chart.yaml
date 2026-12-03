@@ -7,5 +7,7 @@ version: 1.0.0
 appVersion: "1.0.0"
 dependencies:
   - name: argocd-gitops-tpl-library
-    version: "1.11.0"
+    # The library under test is always the chart in this repository, whatever its
+    # version, so a release bump of Chart.yaml never breaks the test dependency.
+    version: ">=0.0.0-0"
     repository: "file://../.."
